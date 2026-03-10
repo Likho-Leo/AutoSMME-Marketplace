@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoSMME Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+
+    .navbar {
+      padding: 1rem 2rem;
+    }
+
+    .hero {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: linear-gradient(to right, #0d1b2a, #1b263b);
+      color: white;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+    }
+
+    .cta-buttons button {
+      margin: 0.5rem;
+      padding: 0.9rem 1.8rem;
+      border: none;
+      border-radius: 10px;
+      background: #fca311;
+      color: black;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    .cta-buttons button:hover {
+      background: #e8920f;
+      transform: scale(1.05);
+    }
+
+    .section {
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .features, .roles {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      overflow: hidden;
+      width: 300px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      filter: grayscale(100%);
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+
+    .card:hover img {
+      filter: grayscale(0%);
+      transform: scale(1.05);
+    }
+
+    .card h3, .card h4 {
+      color: #0d1b2a;
+    }
+
+    footer {
+      background: #0d1b2a;
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #0d1b2a;">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img src="./images/logo/autoconnect_logo.png" alt="Logo" width="80" height="80" class="d-inline-block align-text-top">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <div class="navbar-nav">
+          <a class="nav-link active" href="#">Home</a>
+          <a class="nav-link" href="/customer.html">Find Service Providers</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>Connecting Customers, Garages & Suppliers</h2>
+    <p class="lead mt-2">Search for garages, order parts, and grow your business with ease.</p>
+    <div class="cta-buttons mt-4">
+      <button onclick="location.href='customer.html'">I'm a Customer</button>
+      <button onclick="location.href='service_provider.html'">I'm a Service Provider</button>
+      <button onclick="location.href='register_supplier.html'">I'm a Supplier</button>
+    </div>
+  </section>
+
+  <!-- Roles -->
+  <section class="section py-5">
+  <div class="container text-center">
+    <h2 class="mb-4">How It Works</h2>
+    <div class="row justify-content-center g-4">
+      
+      <!-- Customer Card -->
+      <div class="col-md-4">
+        <div class="card p-4 shadow rounded-3 h-100">
+          <h3 class="mb-3">Customer</h3>
+          <img src="/images/cards/customer_card.avif" alt="Customer" class="img-fluid rounded mb-3">
+          <p>Find trusted garages and book auto services easily.</p>
+        </div>
+      </div>
+
+      <!-- Service Provider Card -->
+      <div class="col-md-4">
+        <div class="card p-4 shadow rounded-3 h-100">
+          <h3 class="mb-3">Service Provider</h3>
+          <img src="/images/cards/garage_card.avif" alt="Garage" class="img-fluid rounded mb-3">
+          <p>Manage your garage, reach more customers, and grow your brand.</p>
+        </div>
+      </div>
+
+      <!-- Supplier Card -->
+      <div class="col-md-4">
+        <div class="card p-4 shadow rounded-3 h-100">
+          <h3 class="mb-3">Supplier</h3>
+          <img src="/images/cards/supplier_card.avif" alt="Supplier" class="img-fluid rounded mb-3">
+          <p>Connect with service providers and sell your auto parts directly.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+

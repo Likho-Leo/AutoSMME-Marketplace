@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How-To Resources | AutoSMME Connect</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+      padding: 0;
+    }
+    .sidebar {
+      background: #0d1b2a;
+      color: white;
+      width: 250px;
+      padding: 1rem;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      overflow-y: auto;
+    }
+    .sidebar h2 {
+      margin-bottom: 2rem;
+      font-size: 1.5rem;
+    }
+    .sidebar a {
+      display: block;
+      color: white;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.4rem;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 6px;
+    }
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #fca311;
+      color: black;
+    }
+    .content-wrapper {
+      margin-left: 250px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #1b263b;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header img {
+      height: 75px;
+      width: 75px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      cursor: default;
+      user-select: none;
+    }
+    .header-left h2 {
+      margin: 0;
+      font-weight: normal;
+      font-size: 1.8rem;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+    }
+    .btn-header {
+      background: #fca311;
+      color: black;
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 0.5rem;
+      transition: background 0.3s ease;
+    }
+    .btn-header:hover {
+      background: #e5920c;
+    }
+    .main-content {
+      padding: 2rem;
+      background: white;
+      flex-grow: 1;
+      box-sizing: border-box;
+      max-width: 900px;
+      margin: 0 auto 2rem auto;
+    }
+    ul.resources-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    ul.resources-list li {
+      background: #e9ecef;
+      margin-bottom: 1rem;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      cursor: default;
+      transition: background-color 0.3s ease;
+    }
+    ul.resources-list li:hover {
+      background: #fca311;
+      color: black;
+      cursor: pointer;
+    }
+    ul.resources-list li i {
+      font-size: 1.8rem;
+      min-width: 36px;
+      text-align: center;
+    }
+    ul.resources-list li .text {
+      flex-grow: 1;
+    }
+    ul.resources-list li .text h3 {
+      margin: 0 0 0.3rem;
+      font-size: 1.2rem;
+    }
+    ul.resources-list li .text p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    footer {
+      background: #0d1b2a;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Menu</h2>
+     <a href="dashboard-service-provider.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="bookings.html"><i class="fas fa-calendar-alt"></i> Bookings</a>
+    <a href="orders.html"><i class="fas fa-box"></i> Order Parts</a>
+    <a href="profile.html"><i class="fas fa-user-cog"></i> Edit Profile</a>
+    <a href="how-to.html" class="active"><i class="fas fa-graduation-cap"></i> How-To Resources</a>
+    <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+
+  <div class="content-wrapper">
+    <header>
+      <div class="header-left">
+        <img src="./images/logo/autoconnect_logo.png" alt="AutoSMME Connect Logo" />
+       
+      </div>
+      <div class="header-right">
+        <button onclick="logout()" class="btn-header"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+        <section class="dashboard-hero px-4 mt-3">
+            <h2>How-To Resources</h2>
+        </section>
+    
+      <ul class="resources-list">
+        <li onclick="alert('Registering as a formal business info coming soon')">
+          <i class="fas fa-clipboard-check"></i>
+          <div class="text">
+            <h3>Registering as a Formal Business</h3>
+            <p>Step-by-step guide to get your business officially registered.</p>
+          </div>
+        </li>
+        <li onclick="alert('Becoming an approved service provider info coming soon')">
+          <i class="fas fa-tools"></i>
+          <div class="text">
+            <h3>Becoming an Approved Service Provider</h3>
+            <p>Requirements and process to get certified as a trusted provider.</p>
+          </div>
+        </li>
+          <li id="seta-programs">
+          <i class="fas fa-book"></i>
+          <div class="text">
+            <h3>Joining SETA Programs</h3>
+            <p>Access government training & development programs for skills upliftment.</p>
+          </div>
+        </li>
+        <li onclick="alert('Applying for funding info coming soon')">
+          <i class="fas fa-money-bill-wave"></i>
+          <div class="text">
+            <h3>Applying for Funding</h3>
+            <p>How to find and apply for business funding and grants.</p>
+          </div>
+        </li>
+        <li onclick="alert('Accessing training modules info coming soon')">
+          <i class="fas fa-chalkboard-teacher"></i>
+          <div class="text">
+            <h3>Accessing Training Modules</h3>
+            <p>Diagnostic & repair training to sharpen your skills.</p>
+          </div>
+        </li>
+        <li onclick="alert('Applying for tenders info coming soon')">
+          <i class="fas fa-file-contract"></i>
+          <div class="text">
+            <h3>Applying for Tenders</h3>
+            <p>Learn how to find and apply for government & private tenders.</p>
+          </div>
+        </li>
+      </ul>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 AutoSMME Connect</p>
+    </footer>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    function logout() {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: "You are about to log out.",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#fca311',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, log me out!',
+        cancelButtonText: 'Cancel'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          window.location.href = "Login/Login.html";
+        }
+      });
+    }
+
+    document.getElementById('seta-programs').onclick = function () {
+      Swal.fire({
+        title: 'What is a SETA?',
+        html: `
+          <p><strong>SETA</strong> stands for Sector Education and Training Authority. They help improve skills and training in specific industries.</p>
+          <h3>How to Apply for a SETA Program</h3>
+          <ol style="text-align:left; padding-left: 1.2rem;">
+            <li>Identify the relevant SETA for your industry.</li>
+            <li>Visit the SETA website or contact their offices.</li>
+            <li>Complete their registration and application forms.</li>
+            <li>Submit required documents like business registration and ID.</li>
+            <li>Attend any interviews or assessments they require.</li>
+            <li>Once approved, enroll in the training programs offered.</li>
+          </ol>
+          <p>You can find a list of all SETAs on the <a href="https://www.saqa.org.za/sectors" target="_blank" rel="noopener noreferrer">SAQA website</a>.</p>
+        `,
+        icon: 'info',
+        width: '600px',
+        confirmButtonText: 'Got it!'
+      });
+    };
+  </script>
+</body>
+</html>
+

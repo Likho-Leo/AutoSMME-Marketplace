@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoConnect EC - Automotive Services Marketplace</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <link rel="stylesheet" href="Styles/style.css" />
+    
+</head>
+<body>
+    <div class="hero" id="heroSection">
+        <div class="container">
+            <img src="./images/logo/autoconnect_logo.png" alt="AutoSMME Connect Logo" style="width:100px; height:100px"/>
+            <p>Connecting customers, garages, and suppliers across the Eastern Cape</p>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for garages, services, or parts..." id="searchInput">
+                <button onclick="performSearch()"><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Customer Section -->
+            <div id="customer" class="section active">
+                <h2>Find Automotive Services Near You</h2>
+                
+                <div class="filters">
+                    <button class="filter-btn active" onclick="filterServices('all')">All Services</button>
+                    <button class="filter-btn" onclick="filterServices('mechanical')">Mechanical</button>
+                    <button class="filter-btn" onclick="filterServices('electrical')">Electrical</button>
+                    <button class="filter-btn" onclick="filterServices('bodywork')">Panel Beating</button>
+                    <button class="filter-btn" onclick="filterServices('tyres')">Tyres</button>
+                </div>
+
+                <div class="cards-grid" id="garageCards">
+                    <!-- Garage cards will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Garage Section -->
+            <div id="garage" class="section">
+                <h2>Mthatha Motors - Garage Profile</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">4.5★</div>
+                        <div>Customer Rating</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">25+</div>
+                        <div>Years Experience</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">500+</div>
+                        <div>Happy Customers</div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3>About Mthatha Motors</h3>
+                    <div class="profile-header">
+                        <div class="profile-image">
+                            <i class="fas fa-wrench"></i>
+                        </div>
+                        <div>
+                            <h3>Mthatha Motors</h3>
+                            <p>Complete automotive solutions in Mthatha</p>
+                            <div class="location-badge">Mthatha, Eastern Cape</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Services Offered</label>
+                        <textarea rows="3" readonly>General mechanical repairs, engine diagnostics, brake services, clutch repairs, suspension work, bodywork repairs</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Operating Hours</label>
+                        <input type="text" value="Mon-Fri: 8AM-5PM, Sat: 8AM-2PM, Sun: Closed" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Contact Information</label>
+                        <input type="text" value="📞 047-532-9876 | 📧 info@mthathamotors.co.za" readonly>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="showModal('bookingModal')">Book Service</button>
+                    <button class="btn btn-secondary">Call Now</button>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>Customer Reviews</h3>
+                        <div class="card-info">
+                            <p><strong>⭐⭐⭐⭐⭐ John M.</strong></p>
+                            <p>"Excellent service and fair prices. Fixed my brakes quickly!"</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Specialties</h3>
+                        <div class="card-info">
+                            <p>✅ Engine Diagnostics</p>
+                            <p>✅ Brake & Suspension</p>
+                            <p>✅ Panel Beating</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Certifications</h3>
+                        <div class="card-info">
+                            <p>🏆 Insurance Approved</p>
+                            <p>🏆 24/7 Emergency Service</p>
+                            <p>🏆 Fleet Servicing Available</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+               
+            <!-- Supplier Section -->
+            <div id="supplier" class="section">
+                <h2>Supplier Portal</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">156</div>
+                        <div>Products Listed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">23</div>
+                        <div>Orders This Week</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">R45,200</div>
+                        <div>Monthly Sales</div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3>AutoParts Eastern Cape</h3>
+                    <p>Leading automotive parts supplier serving the Eastern Cape region</p>
+                    <button class="btn btn-primary" onclick="showModal('addProduct')">Add New Product</button>
+                </div>
+
+                <h3>Your Product Catalog</h3>
+                <div class="cards-grid" id="supplierProducts">
+                    <!-- Supplier products will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('bookingModal')">&times;</span>
+            <h2>Book Service</h2>
+            <form>
+                <div class="form-group">
+                    <label>Service Type</label>
+                    <select>
+                        <option>General Service</option>
+                        <option>Brake Repair</option>
+                        <option>Engine Diagnostics</option>
+                        <option>Tyre Change</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Date</label>
+                    <input type="date">
+                </div>
+                <div class="form-group">
+                    <label>Preferred Time</label>
+                    <input type="time">
+                </div>
+                <div class="form-group">
+                    <label>Vehicle Details</label>
+                    <textarea placeholder="Make, model, year, and description of issue..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="tel" placeholder="Your phone number">
+                </div>
+                <button type="submit" class="btn btn-primary">Book Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="orderPartsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('orderPartsModal')">&times;</span>
+            <h2>Order Parts</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Brake Pads Set</h3>
+                    <div class="price-tag">R450</div>
+                    <p>Premium quality brake pads</p>
+                    <button class="btn btn-primary">Add to Order</button>
+                </div>
+                <div class="card">
+                    <h3>Engine Oil (5L)</h3>
+                    <div class="price-tag">R280</div>
+                    <p>Synthetic blend motor oil</p>
+                    <button class="btn btn-primary">Add to Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+     <script>
+        // Sample data
+const garages = [
+    {
+        id: 1,
+        name: "Bayworld Auto",
+        location: "Port Elizabeth",
+        rating: 4.8,
+        services: ["mechanical", "electrical"],
+        description: "Family-owned garage serving PE for 25 years",
+        price: "Call for quote",
+        contact: "041-585-1234",
+        tags: ["Certified", "Insurance Approved", "Towing"]
+    },
+    {
+        id: 2,
+        name: "Mthatha Motors",
+        location: "Mthatha",
+        rating: 4.5,
+        services: ["mechanical", "bodywork"],
+        description: "Complete automotive solutions in Mthatha",
+        price: "Call for quote",
+        contact: "047-532-9876",
+        tags: ["24/7 Service", "Fleet Servicing"]
+    },
+    {
+        id: 3,
+        name: "East London Auto Electrical",
+        location: "East London",
+        rating: 4.7,
+        services: ["electrical"],
+        description: "Specialists in auto electrical systems",
+        price: "Call for quote",
+        contact: "043-726-5432",
+        tags: ["Diagnostic Equipment", "Battery Replacement"]
+    },
+    {
+        id: 4,
+        name: "Uitenhage Panel Beaters",
+        location: "Uitenhage",
+        rating: 4.6,
+        services: ["bodywork"],
+        description: "Professional panel beating and spray painting",
+        price: "Call for quote",
+        contact: "041-922-7890",
+        tags: ["Insurance Claims", "Spray Booth"]
+    },
+    {
+        id: 5,
+        name: "Grahamstown Tyres & More",
+        location: "Makhanda",
+        rating: 4.4,
+        services: ["tyres", "mechanical"],
+        description: "Tyre fitment and general automotive services",
+        price: "Call for quote",
+        contact: "046-622-3456",
+        tags: ["Wheel Alignment", "Balancing"]
+    },
+    {
+        id: 6,
+        name: "Queenstown Quick Fix",
+        location: "Queenstown",
+        rating: 4.3,
+        services: ["mechanical", "electrical"],
+        description: "Fast and reliable automotive repairs",
+        price: "Call for quote",
+        contact: "045-838-1122",
+        tags: ["Same Day Service", "Mobile Repairs"]
+    }
+];
+
+const supplierProducts = [
+    {
+        id: 1,
+        name: "Premium Brake Pads",
+        price: "R450",
+        category: "Brakes",
+        stock: 45,
+        supplier: "AutoParts EC"
+    },
+    {
+        id: 2,
+        name: "Synthetic Engine Oil 5L",
+        price: "R280",
+        category: "Fluids",
+        stock: 120,
+        supplier: "AutoParts EC"
+    },
+    {
+        id: 3,
+        name: "Car Battery 12V 70Ah",
+        price: "R1,200",
+        category: "Electrical",
+        stock: 25,
+        supplier: "AutoParts EC"
+    },
+    {
+        id: 4,
+        name: "Air Filter Set",
+        price: "R180",
+        category: "Filters",
+        stock: 60,
+        supplier: "AutoParts EC"
+    }
+];
+
+let currentFilter = 'all';
+
+function showSection(section) {
+    // Hide all sections
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+    
+    // Show selected section
+    document.getElementById(section).classList.add('active');
+    event.target.classList.add('active');
+    
+    // Show/hide hero section based on current section
+    const heroSection = document.getElementById('heroSection');
+    if (section === 'customer') {
+        heroSection.style.display = 'block';
+    } else {
+        heroSection.style.display = 'none';
+    }
+    
+    // Load appropriate content
+    if (section === 'customer') {
+        loadGarages();
+    } else if (section === 'supplier') {
+        loadSupplierProducts();
+    }
+}
+
+function loadGarages() {
+    const container = document.getElementById('garageCards');
+    const filteredGarages = currentFilter === 'all' 
+        ? garages 
+        : garages.filter(garage => garage.services.includes(currentFilter));
+    
+    container.innerHTML = filteredGarages.map(garage => `
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h3>${garage.name}</h3>
+                    <div class="location-badge">${garage.location}</div>
+                </div>
+                <div class="rating">★ ${garage.rating}</div>
+            </div>
+            <div class="card-info">
+                <p>${garage.description}</p>
+                <p><strong>Services:</strong> ${garage.price}</p>
+                <p><i class="fas fa-phone"></i> ${garage.contact}</p>
+            </div>
+            <div class="card-tags">
+                ${garage.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+            </div>
+            <div class="card-actions">
+                <button class="btn btn-primary" onclick="showModal('bookingModal')">Book Now</button>
+                ${garage.name === "Mthatha Motors" ? 
+                    `<button class="btn btn-secondary" onclick="viewGarageProfile()">View Profile</button>` :
+                    `<button class="btn btn-secondary">View Profile</button>`
+                }
+                <button class="btn btn-secondary">Call</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function loadSupplierProducts() {
+    const container = document.getElementById('supplierProducts');
+    container.innerHTML = supplierProducts.map(product => `
+        <div class="card">
+            <div class="card-header">
+                <h3>${product.name}</h3>
+                <div class="price-tag">${product.price}</div>
+            </div>
+            <div class="card-info">
+                <p><strong>Category:</strong> ${product.category}</p>
+                <p><strong>Stock:</strong> ${product.stock} units</p>
+            </div>
+            <div class="card-actions">
+                <button class="btn btn-primary">Edit Product</button>
+                <button class="btn btn-secondary">View Orders</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function filterServices(filter) {
+    currentFilter = filter;
+    
+    // Update filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    loadGarages();
+}
+
+function performSearch() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const container = document.getElementById('garageCards');
+    
+    const filteredGarages = garages.filter(garage => 
+        garage.name.toLowerCase().includes(query) ||
+        garage.location.toLowerCase().includes(query) ||
+        garage.description.toLowerCase().includes(query)
+    );
+    
+    container.innerHTML = filteredGarages.map(garage => `
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h3>${garage.name}</h3>
+                    <div class="location-badge">${garage.location}</div>
+                </div>
+                <div class="rating">★ ${garage.rating}</div>
+            </div>
+            <div class="card-info">
+                <p>${garage.description}</p>
+                <p><strong>Services:</strong> ${garage.price}</p>
+                <p><i class="fas fa-phone"></i> ${garage.contact}</p>
+            </div>
+            <div class="card-tags">
+                ${garage.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+            </div>
+            <div class="card-actions">
+                <button class="btn btn-primary" onclick="showModal('bookingModal')">Book Now</button>
+                ${garage.name === "Mthatha Motors" ? 
+                    `<button class="btn btn-secondary" onclick="viewGarageProfile()">View Profile</button>` :
+                    `<button class="btn btn-secondary">View Profile</button>`
+                }
+                <button class="btn btn-secondary">Call</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// New function to handle Mthatha Motors profile view
+function viewGarageProfile() {
+    // Hide all sections
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+    
+    // Show garage section
+    document.getElementById('garage').classList.add('active');
+    document.querySelector('button[onclick="showSection(\'garage\')"]').classList.add('active');
+    
+    // Hide hero section when viewing garage profile
+    document.getElementById('heroSection').style.display = 'none';
+}
+
+function showModal(modalId) {
+    // Map modal names to actual modal IDs
+    const modalMap = {
+        'editProfile': 'bookingModal',
+        'orderParts': 'orderPartsModal',
+        'addProduct': 'bookingModal',
+        'bookingModal': 'bookingModal'
+    };
+    
+    const actualModalId = modalMap[modalId] || modalId;
+    document.getElementById(actualModalId).style.display = 'block';
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).style.display = 'none';
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal')) {
+        event.target.style.display = 'none';
+    }
+}
+
+// Initialize the page
+document.addEventListener('DOMContentLoaded', function() {
+    loadGarages();
+});
+     </script>   
+ </body>
+ <footer>
+    <div class="container">
+        <p>&copy; 2023 AutoConnect EC. All rights reserved.</p>
+        <p>Contact us: <a href="mailto:admin.shift.com">
+            <div class="social-links">
+                <a href="https://linkedin.com/company/autoconnect-ec" class="social-link linkedin" target="_blank" rel="noopener">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://twitter.com/autoconnect_ec" class="social-link twitter" target="_blank" rel="noopener">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://facebook.com/autoconnectec" class="social-link facebook" target="_blank" rel="noopener">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://instagram.com/autoconnect_ec" class="social-link instagram" target="_blank" rel="noopener">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://youtube.com/@autoconnectec" class="social-link youtube" target="_blank" rel="noopener">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+ </footer>
+</html>

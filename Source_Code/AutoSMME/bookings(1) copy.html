@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bookings | Service Provider - AutoSMME Connect</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #0d1b2a;
+      height: 100vh;
+      padding: 1rem;
+      color: white;
+      position: fixed;
+    }
+
+    .sidebar h2 {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .sidebar a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 0.8rem 1rem;
+      margin: 0.3rem 0;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #fca311;
+      color: black;
+    }
+
+    .main-content {
+      margin-left: 250px;
+      width: calc(100% - 250px);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #1b263b;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    header img {
+      height: 75px;
+      width: 75px;
+    }
+
+    .logout-btn {
+      background: #fca311;
+      color: black;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover {
+      background: #e5920c;
+    }
+
+    .page-title {
+      padding: 2rem;
+      background: #1b263b;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      background: #0d1b2a;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: auto;
+      width: 100%;
+    }
+  </style>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Menu</h2>
+     <a href="dashboard-service-provider.html" ><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+     <a href="bookings(1) copy.html" class="active"><i class="fas fa-calendar-alt"></i> Bookings(Before subscription)</a>
+     <a href="bookings.html"><i class="fas fa-calendar-alt"></i> Bookings(After subscription)</a>
+     <a href="orders.html"><i class="fas fa-box"></i> Order Parts</a>
+     <a href="profile.html"><i class="fas fa-user-cog"></i> Edit Profile</a>
+     <a href="how-to.html"><i class="fas fa-graduation-cap"></i> How-To Resources</a>
+     <a href="Login/Login.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <header>
+      <img src="./images/logo/autoconnect_logo.png" alt="AutoSMME Connect Logo" />
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </header>
+    
+    <section class="dashboard-hero px-4 mt-3">
+      <h2>About the Booking System</h2>
+      <p>
+        AutoSMME Connect's booking system helps small businesses (SMMEs) grow by connecting them directly to customers who need their services.
+      </p>
+      <p>
+        Once registered, SMMEs can access all educational and business-building resources for <strong>free</strong>. But to appear on the customer-facing booking list and start receiving job requests, SMMEs need a small paid subscription.
+      </p>
+      <p>
+        This subscription gives you visibility, more leads, and new income opportunities. It also allows us to keep the platform running. We also earn a small <strong>commission on every sale</strong> made between SMMEs and suppliers to sustain our services.
+      </p>
+      <div class="alert alert-warning mt-4">
+        <h5>Why subscribe?</h5>
+        <ul>
+          <li>Showcase your business to real paying customers</li>
+          <li>Get service bookings directly through the platform</li>
+          <li>Access priority support and tools</li>
+          <li>Only a small monthly fee to grow your income</li>
+        </ul>
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-warning px-4 py-2 fw-bold" data-bs-toggle="modal" data-bs-target="#subscribeModal">
+          Subscribe Now - R99/month
+        </button>
+      </div>
+    </section>
+    
+    <footer>
+      <p>&copy; 2025 AutoSMME Connect</p>
+    </footer>
+  </div>
+
+  <!-- Subscription Modal -->
+  <div class="modal fade" id="subscribeModal" tabindex="-1" aria-labelledby="subscribeModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <form id="subscriptionForm" class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="subscribeModalLabel">Subscribe to AutoSMME Connect</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Subscription Plan:</strong> Basic — R99/month</p>
+          <div class="mb-3">
+            <label for="cardNumber" class="form-label">Card Number</label>
+            <input
+              type="text"
+              class="form-control"
+              id="cardNumber"
+              placeholder="Enter your card number"
+              required
+              minlength="12"
+              maxlength="19"
+              pattern="[0-9\s]{12,19}"
+              title="Please enter a valid card number (numbers only)"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="expiryDate" class="form-label">Expiry Date</label>
+            <input
+              type="month"
+              class="form-control"
+              id="expiryDate"
+              required
+              min="2023-01"
+              max="2030-12"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="cvv" class="form-label">CVV</label>
+            <input
+              type="password"
+              class="form-control"
+              id="cvv"
+              placeholder="123"
+              required
+              minlength="3"
+              maxlength="4"
+              pattern="\d{3,4}"
+              title="3 or 4 digit CVV"
+            />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-warning fw-bold">Subscribe</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function logout() {
+      window.location.href = "Login/Login.html";
+    }
+
+    // Handle subscription form submit
+    document.getElementById('subscriptionForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const cardNumber = document.getElementById('cardNumber').value.trim();
+      const expiryDate = document.getElementById('expiryDate').value;
+      const cvv = document.getElementById('cvv').value.trim();
+
+      // Basic validation (pattern checks done by input attrs)
+      if (
+        cardNumber.length < 12 ||
+        !/^\d{12,19}$/.test(cardNumber.replace(/\s+/g, '')) ||
+        !expiryDate ||
+        !cvv.match(/^\d{3,4}$/)
+      ) {
+        alert('Please fill in valid payment details.');
+        return;
+      }
+
+      // Simulate payment processing delay
+      const submitBtn = this.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Processing...';
+
+      setTimeout(() => {
+        // Close modal
+        const modalEl = document.getElementById('subscribeModal');
+        const modal = bootstrap.Modal.getInstance(modalEl);
+        modal.hide();
+
+        alert('Subscription Successful!\nYou subscribed to the BASIC plan for R99/month.\nThank you for joining AutoSMME Connect!');
+
+        // Reset form
+        this.reset();
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Subscribe';
+      }, 2000);
+    });
+  </script>
+</body>
+</html>

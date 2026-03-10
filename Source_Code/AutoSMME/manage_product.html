@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Products | Supplier - AutoSMME Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f8;
+      display: flex;
+      height: 100vh;
+      color: #1b263b;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #0d1b2a;
+      height: 100vh;
+      padding: 1.5rem 1.2rem;
+      color: #f4f4f4;
+      position: fixed;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar h2 {
+      font-size: 1.75rem;
+      margin-bottom: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #f4f4f4;
+      text-decoration: none;
+      padding: 0.85rem 1rem;
+      margin: 0.4rem 0;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.25s, color 0.25s;
+      font-size: 1rem;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #fca311;
+      color: #0d1b2a;
+    }
+
+    .main-content {
+      margin-left: 250px;
+      width: calc(100% - 250px);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: white;
+      box-shadow: inset 0 0 10px rgb(0 0 0 / 0.05);
+    }
+
+    header {
+      background: #1b263b;
+      color: white;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header img {
+      height: 65px;
+      width: auto;
+    }
+
+    .logout-btn {
+      background: #fca311;
+      color: #0d1b2a;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-size: 1rem;
+      box-shadow: 0 2px 4px rgb(0 0 0 / 0.15);
+    }
+
+    .logout-btn:hover {
+      background: #d18b00;
+    }
+
+    .main-section {
+      padding: 2rem;
+      flex-grow: 1;
+      overflow-y: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 3px 10px rgb(0 0 0 / 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th,
+    td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #fca311;
+      color: #0d1b2a;
+    }
+
+    tr:hover {
+      background: #f2f2f2;
+    }
+
+    td img {
+      border-radius: 8px;
+      max-width: 60px;
+      height: auto;
+    }
+
+    footer {
+      background: #0d1b2a;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .text-end {
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 1rem;
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+      }
+
+      .sidebar h2 {
+        display: none;
+      }
+
+      .sidebar a {
+        flex: 1 0 auto;
+        margin: 0 0.3rem;
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+        white-space: nowrap;
+      }
+
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      header {
+        padding: 1rem 1.5rem;
+      }
+
+      .main-section {
+        padding: 1rem;
+      }
+
+      table,
+      thead,
+      tbody,
+      th,
+      td,
+      tr {
+        display: block;
+        width: 100%;
+      }
+
+      thead tr {
+        display: none;
+      }
+
+      tr {
+        margin-bottom: 1rem;
+        border-bottom: 2px solid #fca311;
+        border-radius: 12px;
+        padding: 1rem;
+      }
+
+      td {
+        border: none;
+        padding: 0.5rem 1rem;
+        position: relative;
+        text-align: right;
+      }
+
+      td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-weight: 700;
+        color: #0d1b2a;
+        text-align: left;
+      }
+
+      td img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .text-end {
+        margin-top: 1rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <nav class="sidebar" aria-label="Primary">
+    <h2>Menu</h2>
+    <a href="supplier_dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="manage_product.html" class="active"><i class="fas fa-box"></i> Products</a>
+    <a href="supplier_order.html"><i class="fas fa-truck"></i> Manage Orders</a>
+    <a href="edit_supplier_profile.html"><i class="fas fa-user-cog"></i> Edit Profile</a>
+    <a href="Login/Login.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-content" role="main">
+    <header>
+      <img src="./images/logo/autoconnect_logo.png" alt="AutoSMME Connect Logo" />
+      <button class="logout-btn" onclick="logout()" aria-label="Logout">Logout</button>
+    </header>
+
+    <section class="main-section">
+      <h2>Product List</h2>
+      <p>Manage your products below. You can add new products or edit existing ones.</p>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Price</th>
+              <th>Availability</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Name">Brake Pads</td>
+              <td data-label="Description">High quality pads for vehicles</td>
+              <td data-label="Price">R250.00</td>
+              <td data-label="Availability">In Stock</td>
+              <td data-label="Action">
+                <button class="btn btn-primary btn-sm" onclick="openModal('Brake Pads')">Edit</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Name">Oil Filter</td>
+              <td data-label="Description">Efficient engine oil filter</td>
+              <td data-label="Price">R180.00</td>
+              <td data-label="Availability">Out of Stock</td>
+              <td data-label="Action">
+                <button class="btn btn-primary btn-sm" onclick="openModal('Oil Filter')">Edit</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Add Product Button -->
+      <div class="text-end">
+        <button class="btn btn-success" onclick="openModal()">+ Add New Product</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 AutoSMME Connect</p>
+    </footer>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">Add / Edit Product</h5>
+          <button type="button" class="btn-close" onclick="closeModal()" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="productForm" onsubmit="saveProduct(event)">
+            <div class="mb-3">
+              <label for="prodName" class="form-label">Name</label>
+              <input type="text" id="prodName" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label for="prodDesc" class="form-label">Description</label>
+              <textarea id="prodDesc" class="form-control" rows="2" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="prodPrice" class="form-label">Price (R)</label>
+              <input type="number" step="0.01" id="prodPrice" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label for="prodAvailability" class="form-label">Availability</label>
+              <select id="prodAvailability" class="form-select">
+                <option>In Stock</option>
+                <option>Out of Stock</option>
+              </select>
+            </div>
+            <div class="text-center">
+              <button type="submit" class="btn btn-primary">Save Product</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        window.location.href = 'Login/Login.html';
+      }
+    }
+
+    const modalEl = new bootstrap.Modal(document.getElementById('productModal'));
+
+    function openModal(productName = '') {
+      document.getElementById('modalTitle').textContent = productName ? 'Edit Product' : 'Add New Product';
+      document.getElementById('prodName').value = productName;
+      document.getElementById('prodDesc').value = '';
+      document.getElementById('prodPrice').value = '';
+      document.getElementById('prodAvailability').value = 'In Stock';
+      document.getElementById('prodPhoto').value = '';
+      modalEl.show();
+    }
+
+    function closeModal() {
+      modalEl.hide();
+    }
+
+    function saveProduct(event) {
+      event.preventDefault();
+      const name = document.getElementById('prodName').value;
+      const desc = document.getElementById('prodDesc').value;
+      const price = document.getElementById('prodPrice').value;
+      const avail = document.getElementById('prodAvailability').value;
+      const photo = document.getElementById('prodPhoto').value;
+      alert(`Saved product:\nName: ${name}\nDescription: ${desc}\nPrice: R${price}\nAvailability: ${avail}\nPhoto URL: ${photo}`);
+      modalEl.hide();
+    }
+  </script>
+</body>
+</html>

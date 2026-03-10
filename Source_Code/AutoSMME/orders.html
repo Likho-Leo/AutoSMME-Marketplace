@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Order Parts | Service Provider - AutoSMME Connect</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <!-- SweetAlert2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+      display: flex;
+      min-height: 100vh;
+      flex-direction: row;
+    }
+    .sidebar {
+      width: 250px;
+      background: #0d1b2a;
+      height: 100vh;
+      padding: 1rem;
+      color: white;
+      position: fixed;
+      top: 0;
+      left: 0;
+      overflow-y: auto;
+    }
+    .sidebar h2 {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .sidebar a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 0.8rem 1rem;
+      margin: 0.3rem 0;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #fca311;
+      color: black;
+    }
+    .main-content {
+      margin-left: 250px;
+      width: calc(100% - 250px);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: #1b263b;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+    header img {
+      height: 75px;
+      width: 75px;
+    }
+    .logout-btn {
+      background: #fca311;
+      color: black;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .logout-btn:hover {
+      background: #e5920c;
+    }
+    .page-title {
+      padding: 2rem;
+      background: #1b263b;
+      color: white;
+      margin-bottom: 1rem;
+    }
+    .supplier-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 0 2rem;
+      margin-bottom: 2rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .supplier-card {
+      background: white;
+      border-radius: 10px;
+      padding: 1rem;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+      flex: 1 1 320px;
+      max-width: 340px;
+    }
+    .product-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid #eee;
+    }
+    .product-item:last-child {
+      border-bottom: none;
+    }
+    .cart {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1rem 2rem;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+    .cart h3,
+    .orders h3 {
+      margin-bottom: 1rem;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid #ddd;
+    }
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+    .order-status {
+      font-weight: bold;
+      padding: 0.3rem 0;
+      margin-top: 1rem;
+    }
+    .status.Pending {
+      color: #fca311;
+    }
+    .status.Shipped {
+      color: #0d6efd;
+    }
+    .status.Delivered {
+      color: #198754;
+    }
+    .status.Paid {
+      color: #28a745;
+      font-weight: bolder;
+    }
+    .btn-add {
+      background: #fca311;
+      color: black;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      padding: 0.2rem 0.5rem;
+      font-weight: bold;
+    }
+    .btn-add:hover {
+      background: #e5920c;
+    }
+    .btn-remove {
+      background: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      padding: 0.2rem 0.5rem;
+      font-weight: bold;
+    }
+    .btn-remove:hover {
+      background: #a52834;
+    }
+    .btn-submit {
+      background: #198754;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    .btn-submit:hover {
+      background: #146c43;
+    }
+    .order-summary {
+      margin-top: 1rem;
+      font-weight: bold;
+      text-align: right;
+    }
+    .orders {
+      padding: 0 2rem;
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .orders div {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      box-shadow: 0 0 6px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    footer {
+      background: #0d1b2a;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Menu</h2>
+     <a href="dashboard-service-provider.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="bookings.html"><i class="fas fa-calendar-alt"></i> Bookings</a>
+    <a href="orders.html" class="active"><i class="fas fa-box"></i> Order Parts</a>
+    <a href="profile.html"><i class="fas fa-user-cog"></i> Edit Profile</a>
+    <a href="how-to.html"><i class="fas fa-graduation-cap"></i> How-To Resources</a>
+    <a href="Login/Login.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <header>
+      <img src="./images/logo/autoconnect_logo.png" alt="AutoSMME Connect Logo" />
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </header>
+
+    <section class="dashboard-hero px-4 mt-3">
+      <h2>Order Parts</h2>
+      <p>Browse suppliers, add parts to your cart, and submit your orders.</p>
+    </section>
+    
+    <section class="supplier-list" id="supplierList">
+      <!-- Suppliers will load here -->
+    </section>
+
+    <section class="cart" id="cartSection" style="display:none;">
+      <h3>Your Cart</h3>
+      <div id="cartItems"></div>
+      <p class="order-summary">
+        Subtotal: R<span id="subtotalPrice">0.00</span><br />
+        Service Fee: R<span id="serviceFee">50.00</span><br />
+        <strong>Total: R<span id="totalPrice">0.00</span></strong>
+      </p>
+      <button class="btn-submit" id="submitOrderBtn">Submit Order</button>
+      <div class="order-status" id="orderStatus"></div>
+    </section>
+
+    <section class="orders" id="ordersSection">
+      <h3>Your Orders</h3>
+      <div id="ordersList"><p>No orders yet.</p></div>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 AutoSMME Connect</p>
+    </footer>
+  </div>
+
+  <!-- SweetAlert2 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <script>
+    function logout() {
+      window.location.href = "Login/Login.html";
+    }
+
+    const SERVICE_FEE = 20;
+
+    const suppliers = [
+      {
+        id: 1,
+        name: "Auto Parts SA",
+        products: [
+          { id: 101, name: "Brake Pads", price: 350 },
+          { id: 102, name: "Oil Filter", price: 120 },
+          { id: 103, name: "Air Filter", price: 150 },
+        ],
+      },
+      {
+        id: 2,
+        name: "Speedy Supplies",
+        products: [
+          { id: 201, name: "Spark Plugs", price: 75 },
+          { id: 202, name: "Battery", price: 2500 },
+          { id: 203, name: "Wiper Blades", price: 180 },
+        ],
+      },
+    ];
+
+    let cart = [];
+    let orders = [];
+    let orderStatus = "";
+
+    function renderSuppliers() {
+      const container = document.getElementById("supplierList");
+      container.innerHTML = "";
+      suppliers.forEach((supplier) => {
+        const supplierCard = document.createElement("div");
+        supplierCard.className = "supplier-card";
+
+        supplierCard.innerHTML = `<h4>${supplier.name}</h4>`;
+
+        supplier.products.forEach((product) => {
+          const productDiv = document.createElement("div");
+          productDiv.className = "product-item";
+
+          productDiv.innerHTML = `
+            <span>${product.name} - R${product.price}</span>
+            <button class="btn-add" onclick="addToCart(${supplier.id}, ${product.id})">
+              + Add
+            </button>
+          `;
+
+          supplierCard.appendChild(productDiv);
+        });
+
+        container.appendChild(supplierCard);
+      });
+    }
+
+    function renderCart() {
+      const cartSection = document.getElementById("cartSection");
+      const cartItems = document.getElementById("cartItems");
+      const orderStatusDiv = document.getElementById("orderStatus");
+      const subtotalSpan = document.getElementById("subtotalPrice");
+      const serviceFeeSpan = document.getElementById("serviceFee");
+      const totalPriceSpan = document.getElementById("totalPrice");
+
+      if (cart.length === 0) {
+        cartSection.style.display = "none";
+        orderStatusDiv.textContent = "";
+        subtotalSpan.textContent = "0.00";
+        totalPriceSpan.textContent = "0.00";
+        return;
+      } else {
+        cartSection.style.display = "block";
+      }
+
+      cartItems.innerHTML = "";
+
+      let subtotal = 0;
+      cart.forEach((item, index) => {
+        subtotal += item.product.price;
+        const itemDiv = document.createElement("div");
+        itemDiv.className = "cart-item";
+
+        itemDiv.innerHTML = `
+          <span>${item.product.name} (${item.supplier.name})</span>
+          <span>R${item.product.price.toFixed(2)}</span>
+          <button class="btn-remove" onclick="removeFromCart(${index})">&times;</button>
+        `;
+
+        cartItems.appendChild(itemDiv);
+      });
+
+      const total = subtotal + SERVICE_FEE;
+
+      subtotalSpan.textContent = subtotal.toFixed(2);
+      serviceFeeSpan.textContent = SERVICE_FEE.toFixed(2);
+      totalPriceSpan.textContent = total.toFixed(2);
+      orderStatusDiv.textContent = orderStatus ? `Order Status: ${orderStatus}` : "";
+    }
+
+    function renderOrders() {
+      const ordersList = document.getElementById("ordersList");
+      if (orders.length === 0) {
+        ordersList.innerHTML = "<p>No orders yet.</p>";
+        return;
+      }
+      ordersList.innerHTML = "";
+      orders.forEach((order, idx) => {
+        const orderDiv = document.createElement("div");
+        orderDiv.style.border = "1px solid #ddd";
+        orderDiv.style.padding = "0.7rem";
+        orderDiv.style.marginBottom = "0.5rem";
+        orderDiv.style.borderRadius = "6px";
+        orderDiv.style.position = "relative";
+
+        let productsList = order.items
+          .map(
+            (item) => `${item.product.name} (${item.supplier.name}) - R${item.product.price.toFixed(2)}`
+          )
+          .join(", ");
+
+        orderDiv.innerHTML = `
+          <p><strong>Order #${idx + 1}</strong></p>
+          <p>Products: ${productsList}</p>
+          <p>Status: <span class="status ${order.status}">${order.status}</span></p>
+          <p>Total: R${order.total.toFixed(2)}</p>
+        `;
+
+        if (order.status === "Pending") {
+          const payBtn = document.createElement("button");
+          payBtn.className = "btn-submit";
+          payBtn.textContent = "Pay Now";
+          payBtn.style.marginTop = "10px";
+
+          payBtn.addEventListener("click", () => {
+            Swal.fire({
+              title: 'Confirm Payment',
+              text: "Do you want to pay now?",
+              icon: 'question',
+              showCancelButton: true,
+              confirmButtonText: 'Yes, pay now!',
+              cancelButtonText: 'Cancel'
+            }).then((result) => {
+              if (result.isConfirmed) {
+                Swal.fire({
+                  title: 'Processing Payment...',
+                  timer: 2000,
+                  didOpen: () => {
+                    Swal.showLoading();
+                  }
+                }).then(() => {
+                  order.status = 'Paid';
+                  Swal.fire('Success!', 'Your payment was received.', 'success');
+                  renderOrders();
+                  renderCart();
+                });
+              }
+            });
+          });
+
+          orderDiv.appendChild(payBtn);
+        }
+
+        ordersList.appendChild(orderDiv);
+      });
+    }
+
+    function addToCart(supplierId, productId) {
+      const supplier = suppliers.find((s) => s.id === supplierId);
+      if (!supplier) return;
+      const product = supplier.products.find((p) => p.id === productId);
+      if (!product) return;
+
+      cart.push({ supplier, product });
+      renderCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    document.getElementById("submitOrderBtn").addEventListener("click", () => {
+      if (cart.length === 0) {
+        Swal.fire('Oops!', 'Your cart is empty!', 'warning');
+        return;
+      }
+      orderStatus = "Pending";
+      const subtotal = cart.reduce((sum, item) => sum + item.product.price, 0);
+      const total = subtotal + SERVICE_FEE;
+      orders.push({
+        items: [...cart],
+        status: orderStatus,
+        total: total,
+        submittedAt: new Date(),
+      });
+      Swal.fire('Order Submitted!', 'Status: Pending', 'success');
+      cart = []; // clear cart after submission
+      renderCart();
+      renderOrders();
+    });
+
+    // Initial render
+    renderSuppliers();
+    renderCart();
+    renderOrders();
+  </script>
+</body>
+</html>

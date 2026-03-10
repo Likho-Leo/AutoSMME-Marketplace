@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoConnect EC - Automotive Services Marketplace</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <link rel="stylesheet" href="Styles/style.css" />
+    <script src="Scripts/script.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">AutoConnect EC</div>
+                <div class="nav-links">
+                    <button onclick="showSection('customer')" class="nav-btn active">Find Services</button>
+                    <button onclick="showSection('garage')" class="nav-btn">Garage Hub</button>
+                    <button onclick="showSection('supplier')" class="nav-btn">Supplier Portal</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="container">
+            <h1>Eastern Cape Auto Services</h1>
+            <p>Connecting customers, garages, and suppliers across the Eastern Cape</p>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for garages, services, or parts..." id="searchInput">
+                <button onclick="performSearch()"><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Customer Section -->
+            <div id="customer" class="section active">
+                <h2>Find Automotive Services Near You</h2>
+                
+                <div class="filters">
+                    <button class="filter-btn active" onclick="filterServices('all')">All Services</button>
+                    <button class="filter-btn" onclick="filterServices('mechanical')">Mechanical</button>
+                    <button class="filter-btn" onclick="filterServices('electrical')">Electrical</button>
+                    <button class="filter-btn" onclick="filterServices('bodywork')">Panel Beating</button>
+                    <button class="filter-btn" onclick="filterServices('tyres')">Tyres</button>
+                </div>
+
+                <div class="cards-grid" id="garageCards">
+                    <!-- Garage cards will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Garage Section -->
+            <div id="garage" class="section">
+                <h2>Garage Business Hub</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">47</div>
+                        <div>Pending Bookings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">R12,450</div>
+                        <div>Monthly Revenue</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4.6★</div>
+                        <div>Average Rating</div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3>Your Business Profile</h3>
+                    <div class="profile-header">
+                        <div class="profile-image">
+                            <i class="fas fa-wrench"></i>
+                        </div>
+                        <div>
+                            <h3>Mthatha Motors</h3>
+                            <p>Comprehensive automotive services in Mthatha</p>
+                            <div class="location-badge">Mthatha, Eastern Cape</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Business Name</label>
+                        <input type="text" value="Mthatha Motors" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Services Offered</label>
+                        <textarea rows="3" readonly>General mechanical repairs, engine diagnostics, brake services, clutch repairs, suspension work</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Operating Hours</label>
+                        <input type="text" value="Mon-Fri: 8AM-5PM, Sat: 8AM-2PM" readonly>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="showModal('editProfile')">Edit Profile</button>
+                    <button class="btn btn-secondary" onclick="showModal('orderParts')">Order Parts</button>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>Recent Bookings</h3>
+                        <div class="card-info">
+                            <p><strong>John Makoma</strong> - Brake Service</p>
+                            <p>Tomorrow 10:00 AM</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary">Confirm</button>
+                            <button class="btn btn-secondary">Reschedule</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Inventory Alert</h3>
+                        <div class="card-info">
+                            <p>Brake pads running low</p>
+                            <p>Only 3 sets remaining</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary" onclick="showModal('orderParts')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Supplier Section -->
+            <div id="supplier" class="section">
+                <h2>Supplier Portal</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">156</div>
+                        <div>Products Listed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">23</div>
+                        <div>Orders This Week</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">R45,200</div>
+                        <div>Monthly Sales</div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3>AutoParts Eastern Cape</h3>
+                    <p>Leading automotive parts supplier serving the Eastern Cape region</p>
+                    <button class="btn btn-primary" onclick="showModal('addProduct')">Add New Product</button>
+                </div>
+
+                <h3>Your Product Catalog</h3>
+                <div class="cards-grid" id="supplierProducts">
+                    <!-- Supplier products will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('bookingModal')">&times;</span>
+            <h2>Book Service</h2>
+            <form>
+                <div class="form-group">
+                    <label>Service Type</label>
+                    <select>
+                        <option>General Service</option>
+                        <option>Brake Repair</option>
+                        <option>Engine Diagnostics</option>
+                        <option>Tyre Change</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Date</label>
+                    <input type="date">
+                </div>
+                <div class="form-group">
+                    <label>Preferred Time</label>
+                    <input type="time">
+                </div>
+                <div class="form-group">
+                    <label>Vehicle Details</label>
+                    <textarea placeholder="Make, model, year, and description of issue..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="tel" placeholder="Your phone number">
+                </div>
+                <button type="submit" class="btn btn-primary">Book Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="orderPartsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('orderPartsModal')">&times;</span>
+            <h2>Order Parts</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Brake Pads Set</h3>
+                    <div class="price-tag">R450</div>
+                    <p>Premium quality brake pads</p>
+                    <button class="btn btn-primary">Add to Order</button>
+                </div>
+                <div class="card">
+                    <h3>Engine Oil (5L)</h3>
+                    <div class="price-tag">R280</div>
+                    <p>Synthetic blend motor oil</p>
+                    <button class="btn btn-primary">Add to Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+        
+ </body>
+</html>
