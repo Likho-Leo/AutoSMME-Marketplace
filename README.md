@@ -16,4 +16,6 @@
 - CSS
 - JavaScript
 
-## Project Structure
+## Demo Video
+Click link below to wacth demo video:
+https://youtu.be/BEdOIwZLY0E
